@@ -20,28 +20,23 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: MenuPage(),
-      /*Scaffold(
-        appBar: AppBar(
-          title: const Text(
-            'SmartCastle',
-            style: TextStyle(color: Colors.white),
-          ),
-          leading: const Icon(Icons.arrow_back, color: Colors.white),
-          backgroundColor: const Color.fromARGB(255, 26, 71, 150),
-          actions: const [
-            Icon(Icons.search, color: Colors.white),
-            SizedBox(width: 16),
-            Icon(Icons.more_vert, color: Colors.white),
-            SizedBox(width: 16),
-          ],
-          centerTitle: true,
-          // elevation: 4.0,
-        ),
-        // body: Center(
-        body: Center(
-          /* child: Column(
+    return MaterialApp(home: MenuPage());
+  }
+}
+
+class MenuPage extends StatefulWidget {
+  const MenuPage({super.key});
+
+  @override
+  State<MenuPage> createState() => _MenuPageState();
+}
+
+class _MenuPageState extends State<MenuPage> {
+  int _currentIndex = 0;
+
+  final List<Widget> _pages = [
+    Center(
+      /* child: Column(
             // mainAxisAlignment: MainAxisAlignment.center,
             // crossAxisAlignment: CrossAxisAlignment.center,
             children: [
@@ -222,90 +217,63 @@ class MainApp extends StatelessWidget {
             ],
           ),*/
 
-          // создание списка виджетов из list с помощью ListView
-          // child: ListView(
-          //   children: [
-          //     Container(
-          //       padding: const EdgeInsets.all(16.0),
-          //       height: 300,
-          //       color: Colors.red,
-          //     ),
-          //     Container(
-          //       padding: const EdgeInsets.all(16.0),
-          //       height: 300,
-          //       color: Colors.green,
-          //     ),
-          //     Container(
-          //       padding: const EdgeInsets.all(16.0),
-          //       height: 300,
-          //       color: Colors.blue,
-          //     ),
-          //   ],
-          // ),
+      // создание списка виджетов из list с помощью ListView
+      // child: ListView(
+      //   children: [
+      //     Container(
+      //       padding: const EdgeInsets.all(16.0),
+      //       height: 300,
+      //       color: Colors.red,
+      //     ),
+      //     Container(
+      //       padding: const EdgeInsets.all(16.0),
+      //       height: 300,
+      //       color: Colors.green,
+      //     ),
+      //     Container(
+      //       padding: const EdgeInsets.all(16.0),
+      //       height: 300,
+      //       color: Colors.blue,
+      //     ),
+      //   ],
+      // ),
 
-          // создание списка виджетов из list с помощью ListView.builder
-          // child: ListView.builder(
-          //   itemCount: items.length,
-          //   itemBuilder: (context, index) {
-          //     return Text(items[index], style: TextStyle(fontSize: 24));
-          //   },
-          // ),
-          child: ListView.separated(
-            itemCount: items.length,
-            itemBuilder: (context, index) {
-              // return Text(items[index], style: TextStyle(fontSize: 24));
-              return ListTile(
-                title: Text(items[index], style: TextStyle(fontSize: 24)),
-                subtitle: Text(
-                  '+7 999 999 99 99',
-                  style: TextStyle(fontSize: 16),
-                ),
-                leading: CircleAvatar(
-                  backgroundColor: Color.fromARGB(255, 26, 71, 150),
-                  child: Text(
-                    items[index][0], // First letter of the item
-                    style: TextStyle(color: Colors.white),
-                  ),
-                ),
-                // leading: Icon(Icons.person),
-                trailing: Icon(
-                  Icons.phone,
-                  color: Color.fromARGB(255, 26, 71, 150),
-                ),
-                onTap: () {
-                  // print('Tapped on ${items[index]}');
-                },
-              );
+      // создание списка виджетов из list с помощью ListView.builder
+      // child: ListView.builder(
+      //   itemCount: items.length,
+      //   itemBuilder: (context, index) {
+      //     return Text(items[index], style: TextStyle(fontSize: 24));
+      //   },
+      // ),
+      child: ListView.separated(
+        itemCount: items.length,
+        itemBuilder: (context, index) {
+          // return Text(items[index], style: TextStyle(fontSize: 24));
+          return ListTile(
+            title: Text(items[index], style: TextStyle(fontSize: 24)),
+            subtitle: Text('+7 999 999 99 99', style: TextStyle(fontSize: 16)),
+            leading: CircleAvatar(
+              backgroundColor: Color.fromARGB(255, 26, 71, 150),
+              child: Text(
+                items[index][0], // First letter of the item
+                style: TextStyle(color: Colors.white),
+              ),
+            ),
+            // leading: Icon(Icons.person),
+            trailing: Icon(
+              Icons.phone,
+              color: Color.fromARGB(255, 26, 71, 150),
+            ),
+            onTap: () {
+              // print('Tapped on ${items[index]}');
             },
-            separatorBuilder: (context, index) {
-              return Divider();
-            },
-          ),
-        ),
-        floatingActionButton: FloatingActionButton(
-          onPressed: () {
-            // print("Floating Action Button Pressed");
-          },
-          backgroundColor: const Color.fromARGB(255, 26, 71, 150),
-          child: Icon(Icons.phone, color: Colors.white),
-        ),
-      ),*/
-    );
-  }
-}
-
-class MenuPage extends StatefulWidget {
-  const MenuPage({super.key});
-
-  @override
-  State<MenuPage> createState() => _MenuPageState();
-}
-
-class _MenuPageState extends State<MenuPage> {
-  int _currentIndex = 0;
-
-  final List<Widget> _pages = [
-    Center(child: Text('Главная', style: TextStyle(fontSize: 24))),
+          );
+        },
+        separatorBuilder: (context, index) {
+          return Divider();
+        },
+      ),
+    ),
     Center(child: Text('Профиль', style: TextStyle(fontSize: 24))),
     Center(child: Text('Настройки', style: TextStyle(fontSize: 24))),
   ];
@@ -313,7 +281,19 @@ class _MenuPageState extends State<MenuPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Menu')),
+      appBar: AppBar(
+        title: const Text('SmartCastle', style: TextStyle(color: Colors.white)),
+        leading: const Icon(Icons.arrow_back, color: Colors.white),
+        backgroundColor: const Color.fromARGB(255, 26, 71, 150),
+        actions: const [
+          Icon(Icons.search, color: Colors.white),
+          SizedBox(width: 16),
+          Icon(Icons.more_vert, color: Colors.white),
+          SizedBox(width: 16),
+        ],
+        centerTitle: true,
+        // elevation: 4.0,
+      ),
       body: _pages[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _currentIndex,
@@ -331,6 +311,13 @@ class _MenuPageState extends State<MenuPage> {
             label: 'Настройки',
           ),
         ],
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          // print("Floating Action Button Pressed");
+        },
+        backgroundColor: const Color.fromARGB(255, 26, 71, 150),
+        child: Icon(Icons.phone, color: Colors.white),
       ),
     );
   }
