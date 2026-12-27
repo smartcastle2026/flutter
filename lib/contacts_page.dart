@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:smartcastle/contact_details_page.dart';
 
-const List<String> items = [
+const List<String> contacts = [
   'Jensen Huang',
   'Elon Musk',
   'Warren Buffett',
@@ -18,16 +19,16 @@ class ContactsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: ListView.separated(
-        itemCount: items.length,
+        itemCount: contacts.length,
         itemBuilder: (context, index) {
-          // return Text(items[index], style: TextStyle(fontSize: 24));
+          // return Text(contacts[index], style: TextStyle(fontSize: 24));
           return ListTile(
-            title: Text(items[index], style: TextStyle(fontSize: 24)),
+            title: Text(contacts[index], style: TextStyle(fontSize: 24)),
             subtitle: Text('+7 999 999 99 99', style: TextStyle(fontSize: 16)),
             leading: CircleAvatar(
               backgroundColor: Color.fromARGB(255, 26, 71, 150),
               child: Text(
-                items[index][0], // First letter of the item
+                contacts[index][0], // First letter of the contact
                 style: TextStyle(color: Colors.white),
               ),
             ),
@@ -37,7 +38,14 @@ class ContactsPage extends StatelessWidget {
               color: Color.fromARGB(255, 26, 71, 150),
             ),
             onTap: () {
-              // print('Tapped on ${items[index]}');
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) =>
+                      ContactDetailsPage(contactName: contacts[index]),
+                ),
+              );
+              // print('Tapped on ${contacts[index]}');
             },
           );
         },
