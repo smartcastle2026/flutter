@@ -11,6 +11,8 @@ class _Lesson20261227State extends State<Lesson20261227> {
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final formKey = GlobalKey<FormState>();
+  // String group = "Friends";
+  String? group;
 
   @override
   void dispose() {
@@ -53,7 +55,25 @@ class _Lesson20261227State extends State<Lesson20261227> {
                 ),
               ),
               SizedBox(height: 16.0),
-              TextField(
+              TextFormField(
+                validator: (value) {
+                  final v = value ?? "";
+
+                  if (v.isEmpty) {
+                    // if (value!.isEmpty) {
+                    return "You MUST enter your email";
+                  }
+                  if (!v.contains("@")) {
+                    return "Check your email! It should have '@' symbol";
+                  }
+                  if (!v.contains(".")) {
+                    return "Check your email! It should have '.' symbol";
+                  }
+                  if (v.contains(" ")) {
+                    return "Check your email! It should NOT have space!";
+                  }
+                  return null;
+                },
                 controller: emailController,
                 decoration: InputDecoration(
                   labelText: 'Type your email:',
@@ -65,6 +85,22 @@ class _Lesson20261227State extends State<Lesson20261227> {
                 ),
               ),
               SizedBox(height: 16.0),
+              DropdownButton(
+                value: group,
+                hint: Text("Contact Group"),
+                items: [
+                  DropdownMenuItem(value: "Family", child: Text("Family")),
+                  DropdownMenuItem(value: "Friends", child: Text("Friends")),
+                  DropdownMenuItem(value: "Work", child: Text("Work")),
+                  DropdownMenuItem(value: "Study", child: Text("Study")),
+                ],
+                onChanged: (value) {
+                  setState(() {
+                    group = value;
+                  });
+                },
+              ),
+              SizedBox(height: 16.0),
               ElevatedButton(
                 // onPressed: () => print(nameController.text),
                 // onPressed: () => nameController.clear(),
@@ -73,7 +109,7 @@ class _Lesson20261227State extends State<Lesson20261227> {
                     print("All right!");
                   }
                 },
-                child: Text('Submit'),
+                child: Text('Save'),
               ),
             ],
           ),
