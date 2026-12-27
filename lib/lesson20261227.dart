@@ -1,7 +1,24 @@
 import 'package:flutter/material.dart';
 
-class Lesson20261227 extends StatelessWidget {
+class Lesson20261227 extends StatefulWidget {
   const Lesson20261227({super.key});
+
+  @override
+  State<Lesson20261227> createState() => _Lesson20261227State();
+}
+
+class _Lesson20261227State extends State<Lesson20261227> {
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    nameController.dispose();
+    emailController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -10,35 +27,56 @@ class Lesson20261227 extends StatelessWidget {
         title: Text('Lesson 2026-12-27', style: TextStyle(color: Colors.white)),
         backgroundColor: Color.fromARGB(255, 26, 71, 150),
       ),
-      body: Padding(
-        padding: EdgeInsets.all(16.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            TextField(
-              decoration: InputDecoration(
-                labelText: 'Type your user name:',
-                prefixIcon: Icon(Icons.person),
-                hintText: 'Enter your name here',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.0),
+      body: Form(
+        key: formKey,
+        child: Padding(
+          padding: EdgeInsets.all(16.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              TextFormField(
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    // if (value!.isEmpty) {
+                    return "You MUST enter your username";
+                  }
+                  return null;
+                },
+                controller: nameController,
+                decoration: InputDecoration(
+                  labelText: 'Type your username:',
+                  prefixIcon: Icon(Icons.person),
+                  hintText: 'Erik Smith',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16.0),
+                  ),
                 ),
               ),
-            ),
-            SizedBox(height: 16.0),
-            TextField(
-              decoration: InputDecoration(
-                labelText: 'Type your email:',
-                prefixIcon: Icon(Icons.email),
-                hintText: 'Enter your email here',
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16.0),
+              SizedBox(height: 16.0),
+              TextField(
+                controller: emailController,
+                decoration: InputDecoration(
+                  labelText: 'Type your email:',
+                  prefixIcon: Icon(Icons.email),
+                  hintText: 'google@withgoogle.com',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16.0),
+                  ),
                 ),
               ),
-            ),
-            SizedBox(height: 16.0),
-            // ElevatedButton(),
-          ],
+              SizedBox(height: 16.0),
+              ElevatedButton(
+                // onPressed: () => print(nameController.text),
+                // onPressed: () => nameController.clear(),
+                onPressed: () {
+                  if (formKey.currentState!.validate()) {
+                    print("All right!");
+                  }
+                },
+                child: Text('Submit'),
+              ),
+            ],
+          ),
         ),
       ),
     );
