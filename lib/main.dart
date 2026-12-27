@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:smartcastle/menu_page.dart';
+import 'package:smartcastle/lesson20261227.dart';
+
+// import 'package:smartcastle/menu_page.dart';
 
 void main() {
   runApp(const MainApp());
@@ -10,6 +12,6 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: MenuPage());
+    return MaterialApp(home: Lesson20261227());
   }
 }
