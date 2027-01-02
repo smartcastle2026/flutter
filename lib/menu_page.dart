@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:smartcastle/add_contact_page.dart';
 import 'package:smartcastle/contacts_page.dart';
 import 'package:smartcastle/flutter_page.dart';
 import 'package:smartcastle/grid_page.dart';
+import 'package:smartcastle/settings_page.dart';
 
 class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
@@ -18,7 +20,7 @@ class _MenuPageState extends State<MenuPage> {
     GridPage(),
     ContactsPage(),
     // Center(child: Text('Профиль', style: TextStyle(fontSize: 24))),
-    FlutterPage(),
+    SettingsPage(),
   ];
 
   @override
@@ -118,9 +120,13 @@ class _MenuPageState extends State<MenuPage> {
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           // print("Floating Action Button Pressed");
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const AddContactPage()),
+          );
         },
         backgroundColor: const Color.fromARGB(255, 26, 71, 150),
-        child: Icon(Icons.phone, color: Colors.white),
+        child: Icon(Icons.person_add, color: Colors.white),
       ),
     );
   }

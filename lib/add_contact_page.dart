@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:smartcastle/settings_page.dart';
 
-class Lesson20261227 extends StatefulWidget {
-  const Lesson20261227({super.key});
+class AddContactPage extends StatefulWidget {
+  const AddContactPage({super.key});
 
   @override
-  State<Lesson20261227> createState() => _Lesson20261227State();
+  State<AddContactPage> createState() => _AddContactPageState();
 }
 
-class _Lesson20261227State extends State<Lesson20261227> {
+class _AddContactPageState extends State<AddContactPage> {
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final formKey = GlobalKey<FormState>();
@@ -30,20 +30,8 @@ class _Lesson20261227State extends State<Lesson20261227> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Lesson 2026-12-27', style: TextStyle(color: Colors.white)),
+        title: Text('Add Contact', style: TextStyle(color: Colors.white)),
         backgroundColor: Color.fromARGB(255, 26, 71, 150),
-        actions: [
-          IconButton(
-            icon: Icon(Icons.settings, color: Colors.white),
-            onPressed: () {
-              // Handle settings button press
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => SettingsPage()),
-              );
-            },
-          ),
-        ],
       ),
       body: Form(
         key: formKey,
@@ -148,6 +136,7 @@ class _Lesson20261227State extends State<Lesson20261227> {
                     ? () {
                         if (formKey.currentState!.validate()) {
                           print("All right!");
+                          Navigator.pop(context);
                         }
                       }
                     : null,
