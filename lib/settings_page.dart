@@ -12,6 +12,8 @@ class _SettingsPageState extends State<SettingsPage> {
   bool emailNotificationsEnabled = false;
   bool darkModeEnabled = false;
   bool largeTextEnabled = false;
+  bool autoBackupEnabled = false;
+  bool wifiOnlyBackupEnabled = false;
 
   Widget sectionTitle(String title) {
     return Padding(
@@ -94,6 +96,38 @@ class _SettingsPageState extends State<SettingsPage> {
             subtitle: Text("Use larger text for better readability"),
             secondary: Icon(
               Icons.text_fields,
+              color: Color.fromARGB(255, 26, 71, 150),
+            ),
+          ),
+          sectionTitle("Data Settings"),
+          SwitchListTile(
+            value: autoBackupEnabled,
+            onChanged: (value) {
+              setState(() {
+                autoBackupEnabled = value;
+              });
+            },
+            title: Text("Enable auto backup"),
+            subtitle: Text("Automatically back up your data"),
+            secondary: Icon(
+              Icons.backup,
+              color: Color.fromARGB(255, 26, 71, 150),
+            ),
+          ),
+          Divider(),
+          SwitchListTile(
+            value: wifiOnlyBackupEnabled,
+            onChanged: autoBackupEnabled
+                ? (value) {
+                    setState(() {
+                      wifiOnlyBackupEnabled = value;
+                    });
+                  }
+                : null,
+            title: Text("Use only Wi-Fi for backup"),
+            subtitle: Text("Use only Wi-Fi when backing up your data"),
+            secondary: Icon(
+              Icons.wifi,
               color: Color.fromARGB(255, 26, 71, 150),
             ),
           ),

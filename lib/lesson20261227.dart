@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:smartcastle/settings_page.dart';
 
 class Lesson20261227 extends StatefulWidget {
   const Lesson20261227({super.key});
@@ -31,6 +32,18 @@ class _Lesson20261227State extends State<Lesson20261227> {
       appBar: AppBar(
         title: Text('Lesson 2026-12-27', style: TextStyle(color: Colors.white)),
         backgroundColor: Color.fromARGB(255, 26, 71, 150),
+        actions: [
+          IconButton(
+            icon: Icon(Icons.settings, color: Colors.white),
+            onPressed: () {
+              // Handle settings button press
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => SettingsPage()),
+              );
+            },
+          ),
+        ],
       ),
       body: Form(
         key: formKey,
@@ -128,28 +141,16 @@ class _Lesson20261227State extends State<Lesson20261227> {
                 controlAffinity: ListTileControlAffinity.leading,
               ),
               SizedBox(height: 16.0),
-              SwitchListTile(
-                value: notificationsEnabled,
-                onChanged: (value) {
-                  setState(() {
-                    notificationsEnabled = value;
-                  });
-                },
-                title: Text("Enable email notifications"),
-                subtitle: Text(
-                  "Receive notifications for updates (max one per month)",
-                ),
-                secondary: Icon(Icons.notifications),
-              ),
-              SizedBox(height: 16.0),
               ElevatedButton(
                 // onPressed: () => print(nameController.text),
                 // onPressed: () => nameController.clear(),
-                onPressed: () {
-                  if (formKey.currentState!.validate()) {
-                    print("All right!");
-                  }
-                },
+                onPressed: agreeToTerms
+                    ? () {
+                        if (formKey.currentState!.validate()) {
+                          print("All right!");
+                        }
+                      }
+                    : null,
                 child: Text('Save'),
               ),
             ],
