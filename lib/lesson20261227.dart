@@ -13,6 +13,8 @@ class _Lesson20261227State extends State<Lesson20261227> {
   final formKey = GlobalKey<FormState>();
   // String group = "Friends";
   String? group;
+  bool agreeToTerms = false;
+  bool notificationsEnabled = false;
   static const groups = ["Friends", "Family", "Work", "Study", "Others"];
 
   @override
@@ -86,8 +88,8 @@ class _Lesson20261227State extends State<Lesson20261227> {
                 ),
               ),
               SizedBox(height: 16.0),
-              DropdownButton(
-                value: group,
+              DropdownButtonFormField(
+                initialValue: group,
                 hint: Text("Contact Group"),
                 items: groups.map((g) {
                   return DropdownMenuItem(value: g, child: Text(g));
@@ -103,6 +105,41 @@ class _Lesson20261227State extends State<Lesson20261227> {
                     group = value;
                   });
                 },
+                decoration: InputDecoration(
+                  labelText: 'Choose a group:',
+                  prefixIcon: Icon(Icons.group),
+                  hintText: 'Select a group',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(16.0),
+                  ),
+                ),
+                validator: (value) =>
+                    value == null ? "You MUST select a group" : null,
+              ),
+              SizedBox(height: 16.0),
+              CheckboxListTile(
+                value: agreeToTerms,
+                onChanged: (value) => {
+                  setState(() {
+                    agreeToTerms = value!;
+                  }),
+                },
+                title: Text("I agree to the terms and conditions"),
+                controlAffinity: ListTileControlAffinity.leading,
+              ),
+              SizedBox(height: 16.0),
+              SwitchListTile(
+                value: notificationsEnabled,
+                onChanged: (value) {
+                  setState(() {
+                    notificationsEnabled = value;
+                  });
+                },
+                title: Text("Enable email notifications"),
+                subtitle: Text(
+                  "Receive notifications for updates (max one per month)",
+                ),
+                secondary: Icon(Icons.notifications),
               ),
               SizedBox(height: 16.0),
               ElevatedButton(
